@@ -10,7 +10,8 @@ from .managers import CustomUserManager
 
 class User(AbstractUser):
     email = models.EmailField(unique=True)
-    phone_number = models.CharField(max_length=15, blank=True)
+    phone_number = models.CharField(max_length=15, blank=False, null=False)
+    REQUIRED_FIELDS = ['email', 'phone_number']
 
     objects = CustomUserManager()
 
