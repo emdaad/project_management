@@ -115,9 +115,9 @@ class MembershipViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticated, IsAdminOrProjectOwnerForMembership]
 
     def perform_create(self, serializer):
-        if not self.request.user.is_staff:
-             raise PermissionDenied("Only admin can assign memberships.")
-        serializer.save() 
+        if not self.request.user.is_staff and not self.request.user.is_superuser:
+            raise PermissionDenied("Only admin can assign memberships.")
+        serializer.save()
 
 
 class LoginView(APIView):

@@ -104,7 +104,7 @@ class CommentSerializer(serializers.ModelSerializer):
 
 
 class MembershipSerializer(serializers.ModelSerializer):
-    user = UserSerializer(read_only=True)
+    user = serializers.PrimaryKeyRelatedField(queryset=User.objects.all())  
     project = serializers.PrimaryKeyRelatedField(queryset=Project.objects.all())
 
     class Meta:
@@ -112,7 +112,7 @@ class MembershipSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
     def create(self, validated_data):
-        user = self.context['request'].user
+        user = validated_data['user']   
         project = validated_data['project']
 
         membership_instance, created = membership.objects.get_or_create(

@@ -174,3 +174,6 @@ SWAGGER_SETTINGS = {
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 
+AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend',
+]
